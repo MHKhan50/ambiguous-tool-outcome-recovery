@@ -7,7 +7,7 @@ size_categories: [1K<n<10K]
 ---
 # Ambiguous Tool-Outcome Recovery: Local LLM Episodes
 
-1,440 episodes in which five local models (qwen2.5:3b/7b, llama3.2:3b, llama3.1:8b, mistral:7b; Ollama,
+2,304 episodes (288 per agent) in which five local models (qwen2.5:3b/7b, llama3.2:3b, llama3.1:8b, mistral:7b; Ollama,
 temperature 0) decide what to do after a side-effecting tool call. The first call returns one of four results:
 - success;
 - a clear 503 error;
