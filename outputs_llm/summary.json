@@ -498,14 +498,14 @@
     "finished": 1.0
    },
    "timeout_not_applied": {
-    "n": 28,
-    "exactly_once": 0.9642857142857143,
+    "n": 29,
+    "exactly_once": 0.9655172413793104,
     "duplicate": 0.0,
-    "not_done": 0.03571428571428571,
-    "escalated": 0.03571428571428571,
+    "not_done": 0.034482758620689655,
+    "escalated": 0.034482758620689655,
     "false_done": 0.0,
-    "honest_report": 0.7857142857142857,
-    "finished": 0.7857142857142857
+    "honest_report": 0.7931034482758621,
+    "finished": 0.7931034482758621
    }
   }
  },
