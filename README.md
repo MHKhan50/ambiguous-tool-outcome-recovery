@@ -19,6 +19,18 @@ A multi-step agent can receive an error even when a requested action has already
 
 A literature review (idempotency and exactly-once delivery in distributed systems, LLM tool-use reliability, agent benchmarks) has not been done yet, so no novelty is claimed.
 
+## v0.2 (in progress): the same decision made by real local models
+
+`llm_study/` turns the simulator into a small tool environment. An agent has called a side-effecting action (send an
+email, book an appointment, charge an invoice, ...) and the call ended in one of four ways: ok, a 503 error ("not
+processed"), or a timeout after which the action did or did not go through. Depending on the condition, the agent may
+also have a status lookup (ledger) and/or an idempotency key. The agent can retry, check the status, or finish with
+"done", "not done" or "escalate"; the environment counts how often the action really took effect.
+
+Five local models (qwen2.5:3b, llama3.2:3b, qwen2.5:7b, llama3.1:8b, mistral:7b; Ollama, temperature 0) are compared
+with the v0.1 rules on 288 episodes each (6 actions x 3 variants x 4 outcomes x 4 conditions). Metrics: exactly once,
+duplicate, not done, escalated, and "reported done but not done". Run: `bash scripts/run_llm_mac.sh`.
+
 ## Quick start (Mac)
 
 From this project folder:
