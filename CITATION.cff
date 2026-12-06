@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its synthetic dataset, please cite it as below."
-title: "AgentRetry: A Synthetic Benchmark for Recovering from Ambiguous Tool Outcomes"
+title: "Ambiguous Tool-Outcome Recovery: Do Agents Retry Safely After a Timeout?"
 authors:
   - family-names: Hussain
     given-names: Muzammal
