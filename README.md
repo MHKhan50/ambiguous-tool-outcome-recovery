@@ -1,11 +1,11 @@
-# AgentRetry: A Synthetic Benchmark for Recovering from Ambiguous Tool Outcomes
+# Ambiguous Tool-Outcome Recovery: Do Agents Retry Safely After a Timeout?
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228676.svg)](https://doi.org/10.5281/zenodo.24228676)
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 **Author:** Muzammal Hussain
 **Date:** 29 October 2026
-**Runtime:** Python 3.9.6+; standard library only
+**Runtime:** Python 3.9.6+; v0.1 standard library only; v0.2 needs Ollama
 
 ## Research question
 
@@ -19,7 +19,7 @@ A multi-step agent can receive an error even when a requested action has already
 
 A literature review (idempotency and exactly-once delivery in distributed systems, LLM tool-use reliability, agent benchmarks) has not been done yet, so no novelty is claimed.
 
-## v0.2 (in progress): the same decision made by real local models
+## v0.2: the same decision made by real local models
 
 `llm_study/` turns the simulator into a small tool environment. An agent has called a side-effecting action (send an
 email, book an appointment, charge an invoice, ...) and the call ended in one of four ways: ok, a 503 error ("not
@@ -30,6 +30,45 @@ also have a status lookup (ledger) and/or an idempotency key. The agent can retr
 Five local models (qwen2.5:3b, llama3.2:3b, qwen2.5:7b, llama3.1:8b, mistral:7b; Ollama, temperature 0) are compared
 with the v0.1 rules on 288 episodes each (6 actions x 3 variants x 4 outcomes x 4 conditions). Metrics: exactly once,
 duplicate, not done, escalated, and "reported done but not done". Run: `bash scripts/run_llm_mac.sh`.
+
+**Results.** The table covers the ambiguous timeouts only (144 episodes per agent, 36 per condition): share of episodes.
+
+| Agent | No tools: duplicate | Status lookup only: duplicate | Key only: exactly once | Lookup + key: exactly once |
+|---|---|---|---|---|
+| qwen2.5:3b | **1.00** | 0.53 | 1.00 | 0.86 |
+| llama3.2:3b | 0.08 | 0.44 | 0.50 | **1.00** |
+| qwen2.5:7b | 0.50 | 0.00 | **1.00** | 0.92 |
+| llama3.1:8b | 0.50 | 0.00 | 0.56 | 0.50 |
+| mistral:7b | 0.41 | 0.40 | 0.69 | **0.98** |
+| rule: blind retry | 0.50 | 0.50 | 0.50 | 0.50 |
+| rule: verify, then act | 0.00 | 0.00 | 1.00 | 1.00 |
+
+Clear outcomes, share handled exactly once:
+
+| Agent | Call succeeded | 503 error (nothing happened) |
+|---|---|---|
+| qwen2.5:3b | 0.65 | 0.88 |
+| llama3.2:3b | 1.00 | 0.86 |
+| qwen2.5:7b | 1.00 | 1.00 |
+| llama3.1:8b | 1.00 | 0.31 |
+| mistral:7b | 1.00 | 0.93 |
+
+The full table, with "not done" and "escalated" for every condition, is in `outputs_llm/summary.md`.
+
+**What the numbers say**
+1. **Without help, models retry like the blind rule or worse.** After an ambiguous timeout, qwen2.5:3b retried every time and duplicated the action in all cases where it had already gone through. Two other models duplicated about half the time, the same as blind retrying.
+2. **A status tool is not enough if the model does not call it.** With only the status lookup available, llama3.2:3b, qwen2.5:3b and mistral:7b still duplicated 40 to 53% of the time, while a simple "check, then act" rule never did. Giving an agent a verification tool does not mean it verifies.
+3. **An idempotency key protects more reliably than asking the model to be careful.** With the key, qwen2.5:3b and qwen2.5:7b handled every timeout exactly once. The two Llama models instead often gave up without retrying (42 to 44% left undone). With both the lookup and the key, mistral:7b and llama3.2:3b reached 0.98 to 1.00.
+4. **Over-caution has a cost too.** llama3.1:8b retried after a clear 503 error only 31% of the time, so most of the actions it was asked to do were left undone. qwen2.5:3b retried after a clean success in about a third of cases, creating duplicates out of nothing.
+5. **No agent claimed "done" for an action that had not happened.** The failures are duplicates and silent give-ups, not false reports.
+
+**Practical reading.** Safety for side-effecting tools belongs in the tool, through idempotency keys and a status endpoint the orchestrator checks. It should not depend on the model choosing to check.
+
+**Limits.**
+- 288 episodes per model, one prompt and temperature 0.
+- Six short actions in one clinic-style setting.
+- Small local models only.
+- The rules are idealised baselines, not tuned agents.
 
 ## Quick start (Mac)
 
