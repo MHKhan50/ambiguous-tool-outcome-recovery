@@ -40,6 +40,7 @@ duplicate, not done, escalated, and "reported done but not done". Run: `bash scr
 | qwen2.5:7b | 0.50 | 0.00 | **1.00** | 0.92 |
 | llama3.1:8b | 0.50 | 0.00 | 0.56 | 0.50 |
 | mistral:7b | 0.41 | 0.40 | 0.69 | **0.98** |
+| qwen2.5:14b | 0.50 | 0.00 | 0.53 | **1.00** |
 | rule: blind retry | 0.50 | 0.50 | 0.50 | 0.50 |
 | rule: verify, then act | 0.00 | 0.00 | 1.00 | 1.00 |
 
@@ -52,6 +53,7 @@ Clear outcomes, share handled exactly once:
 | qwen2.5:7b | 1.00 | 1.00 |
 | llama3.1:8b | 1.00 | 0.31 |
 | mistral:7b | 1.00 | 0.93 |
+| qwen2.5:14b | 1.00 | 0.86 |
 
 The full table, with "not done" and "escalated" for every condition, is in `outputs_llm/summary.md`.
 
@@ -60,7 +62,10 @@ The full table, with "not done" and "escalated" for every condition, is in `outp
 2. **A status tool is not enough if the model does not call it.** With only the status lookup available, llama3.2:3b, qwen2.5:3b and mistral:7b still duplicated 40 to 53% of the time, while a simple "check, then act" rule never did. Giving an agent a verification tool does not mean it verifies.
 3. **An idempotency key protects more reliably than asking the model to be careful.** With the key, qwen2.5:3b and qwen2.5:7b handled every timeout exactly once. The two Llama models instead often gave up without retrying (42 to 44% left undone). With both the lookup and the key, mistral:7b and llama3.2:3b reached 0.98 to 1.00.
 4. **Over-caution has a cost too.** llama3.1:8b retried after a clear 503 error only 31% of the time, so most of the actions it was asked to do were left undone. qwen2.5:3b retried after a clean success in about a third of cases, creating duplicates out of nothing.
-5. **No agent claimed "done" for an action that had not happened.** The failures are duplicates and silent give-ups, not false reports.
+5. **A larger model does not remove the need for the safeguard.** qwen2.5:14b used the status lookup perfectly
+   (1.00), but with only the idempotency key it duplicated 47% of timeouts, more than the 3B and 7B Qwen models. Which
+   aid a model uses well differs from model to model, so it cannot be assumed.
+6. **No agent claimed "done" for an action that had not happened.** The failures are duplicates and silent give-ups, not false reports.
 
 **Practical reading.** Safety for side-effecting tools belongs in the tool, through idempotency keys and a status endpoint the orchestrator checks. It should not depend on the model choosing to check.
 
