@@ -78,7 +78,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="*", default=["qwen2.5:3b", "llama3.2:3b", "qwen2.5:7b", "llama3.1:8b", "mistral:7b"])
     ap.add_argument("--summarise-only", action="store_true")
+    ap.add_argument("--prompt-variant", type=int, default=0, choices=(0, 1, 2))
     a = ap.parse_args(argv)
+    global OUT
+    from . import agents
+    agents.SYSTEM = agents.PROMPT_VARIANTS[a.prompt_variant]
+    if a.prompt_variant:
+        OUT = Path(f"outputs_llm_prompt{a.prompt_variant}")
     raw = OUT / "raw"; raw.mkdir(parents=True, exist_ok=True)
     eps = episodes()
     if not a.summarise_only:
