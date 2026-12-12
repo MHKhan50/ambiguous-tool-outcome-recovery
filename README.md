@@ -75,6 +75,8 @@ The full table, with "not done" and "escalated" for every condition, is in `outp
 - Small local models only.
 - The rules are idealised baselines, not tuned agents.
 
+![Task completion against duplicate-action risk](outputs/completion_vs_duplicate_risk.svg)
+
 ## Quick start (Mac)
 
 From this project folder:
