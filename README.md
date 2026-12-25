@@ -5,14 +5,14 @@
 
 **Version:** 0.2.0
 **Author:** Muzammal Hussain
-**Date:** 29 October 2026
+**Date:** 29 October 2026 (v0.1); v0.2 adds real local models
 **Runtime:** Python 3.9.6+; v0.1 standard library only; v0.2 needs Ollama
 
 ## Research question
 
 When an agent's tool call fails before execution, times out after a side effect has occurred, or returns a stale observation, how do simple recovery policies trade task completion against duplicate side effects?
 
-This is a **synthetic, mechanism-focused benchmark**. It is not a test of a live LLM, production software, or real users. Its purpose is to make recovery assumptions explicit and reproducible before testing them against real tools.
+v0.1 is a **synthetic, mechanism-focused benchmark** that makes recovery assumptions explicit and reproducible. v0.2 (below) puts five real local LLMs into the same decision. Neither is a test of production software or real users.
 
 ## Why this is useful
 
