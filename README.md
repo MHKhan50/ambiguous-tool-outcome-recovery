@@ -1,6 +1,7 @@
 # Ambiguous Tool-Outcome Recovery: Do Agents Retry Safely After a Timeout?
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228676.svg)](https://doi.org/10.5281/zenodo.24228676)
+[![tests](https://github.com/MHKhan50/ambiguous-tool-outcome-recovery/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/ambiguous-tool-outcome-recovery/actions/workflows/tests.yml)
 
 **Version:** 0.2.0
 **Author:** Muzammal Hussain
