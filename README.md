@@ -70,13 +70,19 @@ The full table, with "not done" and "escalated" for every condition, is in `outp
 
 **Practical reading.** Safety for side-effecting tools belongs in the tool, through idempotency keys and a status endpoint the orchestrator checks. It should not depend on the model choosing to check.
 
-**Limits.**
+### Limits
 - 288 episodes per model, one prompt and temperature 0.
 - Six short actions in one clinic-style setting.
 - Small local models only.
 - The rules are idealised baselines, not tuned agents.
 
 ![Task completion against duplicate-action risk](outputs/completion_vs_duplicate_risk.svg)
+
+![How each agent handled the ambiguous timeouts, per condition](outputs_llm/timeout_outcomes.png)
+
+*Every agent on the 36 ambiguous-timeout episodes of each condition. Without tools the models duplicate like the
+blind rule; with the lookup and the key most reach exactly once, while the Llama models often leave the action
+undone instead. `python scripts/plot_llm_outcomes.py`.*
 
 ## Quick start (Mac)
 
