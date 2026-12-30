@@ -162,6 +162,11 @@ The denominator for duplicate risk is restricted to ambiguous non-idempotent cas
 - To extend: add persistent-failure cases, delayed side effects, partial commits, idempotency keys, multi-step dependencies, and alternative verification costs. Preserve the baseline and report all changed assumptions.
 - A future LLM adapter should log model/version, prompt, decoding settings, tool schemas, hardware, and failures. Do not mix adapter results with the current synthetic baseline.
 
+## Datasets, models and demos
+
+- Episodes (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/ambiguous-tool-outcome-episodes>
+- Episodes (Hugging Face): <https://huggingface.co/datasets/MHkhan50/ambiguous-tool-outcome-episodes>
+
 ## Citation and licence
 
 Code: MIT License (`LICENSE`).
