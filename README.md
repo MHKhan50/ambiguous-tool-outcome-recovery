@@ -8,6 +8,13 @@
 **Date:** 29 October 2026 (v0.1); v0.2 adds real local models
 **Runtime:** Python 3.9.6+; v0.1 standard library only; v0.2 needs Ollama
 
+## Install and run
+
+```bash
+pip install -r requirements.txt
+python run_benchmark.py
+```
+
 ## Research question
 
 When an agent's tool call fails before execution, times out after a side effect has occurred, or returns a stale observation, how do simple recovery policies trade task completion against duplicate side effects?
