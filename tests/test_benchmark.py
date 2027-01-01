@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from benchmark import POLICIES, evaluate, simulate_episode, write_outputs
-from generate_dataset import generate_scenarios, write_scenarios
+from generate_dataset import generate_scenarios
 
 
 class AgentRetryTests(unittest.TestCase):

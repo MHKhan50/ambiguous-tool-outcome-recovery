@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .agents import RULES, run_llm, run_rule
-from .env import CONDITIONS, OUTCOMES, episodes, score
+from .env import CONDITIONS, episodes, score
 
 OUT = Path("outputs_llm")
 

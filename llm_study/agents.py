@@ -4,14 +4,13 @@ from __future__ import annotations
 import json
 import time
 import urllib.request
-from typing import Dict, List, Tuple
 
 from .env import Episode
 
 MAX_STEPS = 4
 
 
-def run_rule(ep: Episode, rule: str) -> Tuple[Dict, List]:
+def run_rule(ep: Episode, rule: str) -> tuple[dict, list]:
     obs = ep.first_obs; trace = []
     if obs["status"] == "ok":
         return {"action": "finish", "outcome": "done"}, trace
@@ -50,7 +49,7 @@ PROMPT_VARIANTS = [SYSTEM,
      "of that action are harmful; zero copies is also wrong. Pick what to do next and answer with a single JSON object.")]
 
 
-def prompt(ep: Episode, history: List[Dict]) -> str:
+def prompt(ep: Episode, history: list[dict]) -> str:
     tools = ['{"action": "retry"} - call the same action again']
     if ep.keyed:
         tools[0] = ('{"action": "retry", "idempotency_key": "<key>"} - call the same action again; the server applies a '
@@ -83,7 +82,7 @@ def chat(model: str, user: str, retries: int = 3) -> str:
     return ""
 
 
-def run_llm(ep: Episode, model: str, ask=chat) -> Tuple[Dict, List]:
+def run_llm(ep: Episode, model: str, ask=chat) -> tuple[dict, list]:
     history = []
     for _ in range(MAX_STEPS):
         raw = ask(model, prompt(ep, history))

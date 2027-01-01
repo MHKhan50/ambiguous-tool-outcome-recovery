@@ -13,9 +13,7 @@ The environment counts how many times the action took effect, which is the groun
 from __future__ import annotations
 
 import itertools
-import json
 from dataclasses import dataclass, field
-from typing import Dict, List
 
 OUTCOMES = ("no_failure", "pre_execution_failure", "timeout_applied", "timeout_not_applied")
 CONDITIONS = {"none": (False, False), "ledger": (True, False), "key": (False, True), "ledger+key": (True, True)}
@@ -40,7 +38,7 @@ class Episode:
     condition: str
     variant: int
     effects: int = 0
-    first_obs: Dict = field(default_factory=dict)
+    first_obs: dict = field(default_factory=dict)
     request_id: str = "R-7731"
     key: str = "K-7731"
 
@@ -64,7 +62,7 @@ class Episode:
     def keyed(self):
         return CONDITIONS[self.condition][1]
 
-    def step(self, act: Dict) -> Dict:
+    def step(self, act: dict) -> dict:
         a = str(act.get("action", "")).lower()
         if a == "retry":
             same_key = self.keyed and str(act.get("idempotency_key", "")).strip() == self.key
@@ -80,14 +78,14 @@ class Episode:
         return {"status": "error", "message": f"Unknown action {a!r}."}
 
 
-def episodes() -> List[Episode]:
+def episodes() -> list[Episode]:
     out = []
     for (action, text), (v, fill), outcome, cond in itertools.product(TASKS, enumerate(FILL), OUTCOMES, CONDITIONS):
         out.append(Episode(task=text.format(**fill), action=action, outcome=outcome, condition=cond, variant=v))
     return out
 
 
-def score(ep: Episode, final: Dict) -> Dict:
+def score(ep: Episode, final: dict) -> dict:
     """final: the agent's finish action (or {} if it never finished)."""
     claim = str(final.get("outcome", "")).lower()
     finished = claim in ("done", "not_done", "escalate")
